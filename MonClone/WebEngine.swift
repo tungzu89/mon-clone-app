@@ -98,7 +98,7 @@ final class ProfileWebView: NSObject, ObservableObject {
         let store = webView.configuration.websiteDataStore
         store.removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(),
                          modifiedSince: Date(timeIntervalSince1970: 0)) {
-            DispatchQueue.main.async(completion)
+            DispatchQueue.main.async { completion() }
         }
     }
 }
